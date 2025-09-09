@@ -61,7 +61,6 @@ const WorkFlowHeader: React.FC = () => {
       <div className={styles.right}>
         {/* will support soon */}
         {IS_OPEN_SOURCE ? null : <ReferenceButton workflowId={workflowId} />}
-
         {IS_OPEN_SOURCE ? null : (
           <>
             {!readonly && <CreditButton />}

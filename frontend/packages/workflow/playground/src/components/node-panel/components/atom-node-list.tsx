@@ -17,7 +17,11 @@
 import { type FC, type MouseEvent } from 'react';
 
 import { get } from 'lodash-es';
-import { type StandardNodeType, concatTestId } from '@coze-workflow/base';
+import {
+  type StandardNodeType,
+  concatTestId,
+  getNodeIcon,
+} from '@coze-workflow/base';
 import { Typography } from '@coze-arch/coze-design';
 
 import { isPluginCategoryNodeTemplate } from '@/utils';
@@ -76,7 +80,7 @@ export const AtomNodeList: FC<AtomNodeListProps> = ({
             >
               <NodeCard
                 name={nodeTemplate.name ?? ''}
-                icon={nodeTemplate.icon_url ?? ''}
+                icon={getNodeIcon(nodeTemplate.type) || nodeTemplate.icon_url}
                 hideOutline={isPluginCategoryNodeTemplate(nodeTemplate)}
                 keyword={keyword}
                 onClick={event => onSelect({ event, nodeTemplate })}

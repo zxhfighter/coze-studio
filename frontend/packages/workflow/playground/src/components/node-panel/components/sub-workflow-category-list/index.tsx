@@ -18,7 +18,7 @@ import { type FC, type MouseEvent } from 'react';
 
 import semver from 'semver';
 import { cloneDeep, get, set } from 'lodash-es';
-import { type StandardNodeType } from '@coze-workflow/base';
+import { getNodeIcon, type StandardNodeType } from '@coze-workflow/base';
 
 import { getWorkflowVersionByPluginId } from '@/utils';
 import {
@@ -97,7 +97,7 @@ export const SubWorkflowCategoryList: FC<SubWorkflowCategoryListProps> = ({
             >
               <NodeCard
                 name={nodeTemplate.name ?? ''}
-                icon={nodeTemplate.icon_url ?? ''}
+                icon={getNodeIcon(nodeTemplate.type) || nodeTemplate.icon_url}
                 keyword={keyword}
                 onClick={event => handleSelect({ event, nodeTemplate })}
               />

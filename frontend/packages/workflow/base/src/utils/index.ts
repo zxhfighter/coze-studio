@@ -48,3 +48,5 @@ export {
   traverse,
 } from './traverse';
 export { getFileAccept } from './get-file-accept';
+export { getNodeIcon } from './get-node-icon';
+export { isWorkflowOrPluginNode } from './node-type-util';

@@ -30,6 +30,8 @@ import {
   VARIABLE_TYPE_ALIAS_MAP,
   type ViewVariableType,
   WorkflowNode,
+  getNodeIcon,
+  isWorkflowOrPluginNode,
 } from '@coze-workflow/base';
 import { I18n } from '@coze-arch/i18n';
 import { IconCozInfoCircle } from '@coze-arch/coze-design/icons';
@@ -168,7 +170,11 @@ export const RefValueDisplay: FC<RefValueDisplayProps> = props => {
                 </span>
               ) : (
                 <NodeIconOutlined
-                  icon={workflowNode?.icon || (nodeData?.icon as string)}
+                  icon={
+                    isWorkflowOrPluginNode(workflowNode.type)
+                      ? nodeData?.icon
+                      : getNodeIcon(workflowNode.type)
+                  }
                 />
               )}
               <span className="coz-fg-secondary truncate ml-0.5 text-[12px] font-medium">

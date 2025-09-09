@@ -19,6 +19,7 @@ import {
   type BasicStandardNodeTypes,
   type StandardNodeType,
 } from '@coze-workflow/base/types';
+import { getNodeIcon } from '@coze-workflow/base';
 
 import { type PlaygroundContext } from '../typings';
 import { type NodeData, WorkflowNodeData } from '../entity-datas';
@@ -42,7 +43,7 @@ export const addBasicNodeData = (
   // The formMeta method on some nodes will be executed repeatedly, so add a check here
   if (!nodeData && meta) {
     nodeDataEntity.setNodeData<BasicStandardNodeTypes>({
-      icon: meta.icon,
+      icon: getNodeIcon(node.flowNodeType as StandardNodeType) || meta.icon,
       description: meta.description,
       title: meta.title,
       mainColor: meta.mainColor,

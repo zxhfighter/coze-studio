@@ -17,7 +17,7 @@
 import { type FC } from 'react';
 
 import { get } from 'lodash-es';
-import { type StandardNodeType } from '@coze-workflow/base';
+import { getNodeIcon, type StandardNodeType } from '@coze-workflow/base';
 
 import { isPluginCategoryNodeTemplate } from '@/utils';
 import { type NodeCategory } from '@/typing';
@@ -50,7 +50,7 @@ export const AtomCategoryList: FC<AtomCategoryListProps> = ({ data }) => {
             >
               <NodeCard
                 name={nodeTemplate.name ?? ''}
-                icon={nodeTemplate.icon_url ?? ''}
+                icon={getNodeIcon(nodeTemplate.type) || nodeTemplate.icon_url}
                 hideOutline={isPluginCategoryNodeTemplate(nodeTemplate)}
                 keyword={keyword}
                 onClick={event => onSelect?.({ event, nodeTemplate })}

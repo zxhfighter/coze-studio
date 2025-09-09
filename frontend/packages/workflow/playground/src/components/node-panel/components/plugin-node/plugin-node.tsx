@@ -17,7 +17,7 @@
 import { type FC, type MouseEvent } from 'react';
 
 import classNames from 'classnames';
-import { type StandardNodeType } from '@coze-workflow/base';
+import { getNodeIcon, StandardNodeType } from '@coze-workflow/base';
 import { Tooltip } from '@coze-arch/coze-design';
 
 import { type PluginNodeTemplate, type PluginApiNodeTemplate } from '@/typing';
@@ -71,7 +71,7 @@ export const PluginNode: FC<PluginNodeProps> = ({
         >
           <NodeCard
             name={pluginName ?? ''}
-            icon={icon_url}
+            icon={getNodeIcon(pluginTool.type) || icon_url}
             keyword={keyword}
             onClick={event => onSelect?.({ event, nodeTemplate: pluginTool })}
           />
@@ -96,7 +96,7 @@ export const PluginNode: FC<PluginNodeProps> = ({
             <div>
               <PluginNodeCard
                 name={pluginName ?? ''}
-                icon={icon_url ?? ''}
+                icon={getNodeIcon(StandardNodeType.Api)}
                 keyword={keyword}
                 expand={expand ?? false}
                 onClick={() => onExpandChange?.(!expand)}
